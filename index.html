@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شربتها يا كروديا 😂</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff4500, #ff6347, #ffa500); /* خلفية ملونة في البداية */
+            background-size: 400% 400%;
+            animation: gradientShift 5s ease infinite;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: background 1s ease; /* انتقال سلس للسوداء */
+        }
+
+        body.hanged {
+            background: black !important; /* خلفية سوداء بعد الهنج */
+            color: white;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #loading-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #progress-bar {
+            width: 300px;
+            height: 20px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        #progress-fill {
+            height: 100%;
+            background-color: #ff1493;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        #progress-text {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            display: none;
+            font-size: 2em;
+            color: yellow;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            background-color: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .hanged-message {
+            font-size: 2.5em;
+            color: red;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <h1>شربتها يا كروديا 😂</h1>
+    
+    <div id="loading-section">
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+        <div id="progress-text">جاري التحميل... 0%</div>
+    </div>
+    
+    <div id="message">تم نسخ جميع صور الجهاز! 😂</div>
+
+    <script>
+        let progress = 0;
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const message = document.getElementById('message');
+        const loadingSection = document.getElementById('loading-section');
+        const body = document.body;
+
+        const interval = setInterval(() => {
+            progress += Math.random() * 5 + 1; // زيادة عشوائية سريعة
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                loadingSection.style.display = 'none';
+                message.style.display = 'block';
+                
+                // بعد ثانية، اجعل الصفحة سوداء وتبدو هنج
+                setTimeout(() => {
+                    body.classList.add('hanged');
+                    message.innerHTML = '<div class="hanged-message">تم نسخ جميع صور الجهاز!<br>الهاتف متجمد! 😂</div>';
+                    message.style.display = 'block';
+                }, 1000); // تأخير ثانية واحدة للتأثير
+            }
+            progressFill.style.width = progress + '%';
+            progressText.textContent = `جاري التحميل... ${Math.floor(progress)}%`;
+        }, 200); // تحديث كل 200 مللي ثانية
+    </script>
+</body>
+</html>
